@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- MENÚ PRINCIPAL -->
+    <menuitem id="menu_frikizone_eventos_root"
+              name="Eventos Friki"
+              sequence="10"/>
+
+    <!-- MENÚ SECUNDARIO -->
+    <menuitem id="menu_frikizone_eventos"
+              name="Eventos"
+              parent="menu_frikizone_eventos_root"
+              sequence="1"/>
+
+    <menuitem id="menu_frikizone_config"
+              name="Configuración"
+              parent="menu_frikizone_eventos_root"
+              sequence="2"/>
+
+    <!-- MENÚ LATERAL EVENTOS -->
+    <menuitem id="menu_evento"
+              name="Eventos"
+              parent="menu_frikizone_eventos"
+              action="action_evento"
+              sequence="1"/>
+
+    <menuitem id="menu_asistente"
+              name="Asistentes"
+              parent="menu_frikizone_eventos"
+              action="action_asistente"
+              sequence="2"/>
+
+    <!-- MENÚ LATERAL CONFIGURACIÓN -->
+    <menuitem id="menu_categoria"
+              name="Categorías"
+              parent="menu_frikizone_config"
+              action="action_categoria"
+              sequence="1"/>
+
+</odoo>

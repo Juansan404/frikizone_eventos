@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_frikizone_evento,access_frikizone_evento,model_frikizone_evento,,1,1,1,1
+access_frikizone_categoria_evento,access_frikizone_categoria_evento,model_frikizone_categoria_evento,,1,1,1,1
+access_frikizone_asistente,access_frikizone_asistente,model_frikizone_asistente,,1,1,1,1

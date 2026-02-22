@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- VISTA FORM -->
+    <record id="view_evento_form" model="ir.ui.view">
+        <field name="name">frikizone.evento.form</field>
+        <field name="model">frikizone.evento</field>
+        <field name="arch" type="xml">
+            <form string="Evento Friki">
+                <sheet>
+                    <field name="imagen" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nombre del evento"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="fecha"/>
+                            <field name="tipo"/>
+                            <field name="categoria_id"/>
+                        </group>
+                        <group>
+                            <field name="aforo"/>
+                            <field name="plazas_libres"/>
+                            <field name="activo"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Asistentes">
+                            <field name="asistente_ids">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="partner_id"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- VISTA LIST -->
+    <record id="view_evento_list" model="ir.ui.view">
+        <field name="name">frikizone.evento.list</field>
+        <field name="model">frikizone.evento</field>
+        <field name="arch" type="xml">
+            <list string="Eventos">
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="tipo"/>
+                <field name="categoria_id"/>
+                <field name="aforo"/>
+                <field name="plazas_libres"/>
+                <field name="activo"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- VISTA KANBAN -->
+    <record id="view_evento_kanban" model="ir.ui.view">
+        <field name="name">frikizone.evento.kanban</field>
+        <field name="model">frikizone.evento</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="fecha"/>
+                <field name="tipo"/>
+                <field name="plazas_libres"/>
+                <templates>
+                    <t t-name="card">
+                        <div>
+                            <strong><field name="name"/></strong>
+                            <div>Fecha: <field name="fecha"/></div>
+                            <div>Tipo: <field name="tipo"/></div>
+                            <div>Plazas libres: <field name="plazas_libres"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ACCION -->
+    <record id="action_evento" model="ir.actions.act_window">
+        <field name="name">Eventos</field>
+        <field name="res_model">frikizone.evento</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+</odoo>
